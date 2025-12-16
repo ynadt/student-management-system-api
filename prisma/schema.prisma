@@ -1,0 +1,65 @@
+// Define the datasource (PostgreSQL)
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+// Define the generator (Prisma Client)
+generator client {
+  provider = "prisma-client-js"
+}
+
+// Roles table
+model Role {
+  id        Int    @id @default(autoincrement())
+  role_name String @unique
+  users     User[] @relation("UserRole")
+}
+
+// Users table
+model User {
+  id              Int       @id @default(autoincrement())
+  name            String
+  email           String    @unique
+  password        String
+  roleId          Int
+  role            Role      @relation("UserRole", fields: [roleId], references: [id])
+  gradesAsStudent Grade[]   @relation("StudentGrades") // Added opposite relation
+  gradesAsTeacher Grade[]   @relation("TeacherGrades") // Added opposite relation
+  createdAt       DateTime  @default(now())
+  Subject         Subject[]
+
+  // Adding indexes for performance
+  @@index([email])
+  @@index([roleId])
+}
+
+// Subjects table
+model Subject {
+  id           Int     @id @default(autoincrement())
+  subject_name String
+  teacherId    Int
+  teacher      User    @relation(fields: [teacherId], references: [id])
+  grades       Grade[]
+
+  @@index([teacherId])
+}
+
+// Grades table
+model Grade {
+  id          Int      @id @default(autoincrement())
+  grade       Int
+  evaluatedAt DateTime @default(now())
+  studentId   Int
+  teacherId   Int
+  subjectId   Int
+  student     User     @relation("StudentGrades", fields: [studentId], references: [id])
+  teacher     User     @relation("TeacherGrades", fields: [teacherId], references: [id])
+  subject     Subject  @relation(fields: [subjectId], references: [id])
+
+  // Adding index for performance
+  @@index([studentId])
+  @@index([teacherId])
+  @@index([subjectId])
+}
