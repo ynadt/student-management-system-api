@@ -204,3 +204,96 @@ SUPABASE_SERVICE_ROLE_KEY=
 NODE_ENV="development"
 ```
 
+# Logging
+The project uses Winston as a centralized logging solution.
+
+## Logging Features
+- Multiple log levels (debug, info, warn, error)
+- Environment-based logging configuration
+- Structured logs with metadata
+- Request-level logging
+
+## Environment-Based Behavior
+Logging behavior depends on the `NODE_ENV` variable:
+
+### Development mode (`NODE_ENV=development`)
+- Logs are printed to the console
+- Colorized, human-readable format
+- Suitable for local development and debugging
+
+### Production mode (`NODE_ENV=production`)
+- Logs are written into files
+- Logs directory is created automatically
+- Separate log files by severity
+
+## Log Files (Production)
+| Файл | Описание |
+|------|----------|
+| `logs/combined.log` | All logs (info, warn, error, etc.) |
+| `logs/error.log` | Error-level logs only |
+
+
+## Logged Events (Core Functionality)
+The following application events are logged:
+- Incoming HTTP requests (method, URL, status, duration)
+- Authentication and authorization errors
+- Validation errors (Zod)
+- Unhandled application errors
+
+### Request logging includes:
+- Unique request ID
+- HTTP method and URL
+- Response status code
+- Request duration (ms)
+
+# 📊 Monitoring & Metrics
+The project integrates **Express Status Monitor** for lightweight system monitoring.
+
+## Features
+- CPU usage
+- Memory usage (RAM)
+- Event loop statistics
+- HTTP request statistics
+
+## Access Monitoring Dashboard
+Monitoring dashboard is available at: GET /status
+
+The dashboard provides a real-time visual overview of server activity and resource usage.
+
+# 🧪 Testing
+The project includes unit tests for core functionality using Jest.
+
+## Covered Areas
+- Controllers (auth, grades, subjects)
+- Authorization middleware
+- Error handling middleware
+- Role-based access control logic
+
+## Test Structure
+| Файл теста |
+|------------|
+| `auth.controller.test.ts` | 
+| `grades.controller.test.ts` |
+| `subjects.controller.test.ts` |
+| `auth.middleware.test.ts` |
+| `requireRole.middleware.test.ts` |
+| `errorHandler.middleware.test.ts` |
+
+
+## Test Strategy
+- Unit tests focus on business logic
+- Prisma client is mocked
+- External services are isolated
+
+## Code Coverage
+Test coverage is measured using:
+```bash
+npm test -- --coverage
+```
+**Current coverage includes:**
+
+- **Controllers** - Unit tests for all API controllers
+- **Middleware** - Tests for authentication, authorization, and error handling middleware
+- **Validation schemas** - Tests for Zod validation schemas
+
+Integration tests can be added later without changing the existing unit test structure.
