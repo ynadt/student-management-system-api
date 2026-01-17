@@ -296,4 +296,32 @@ npm test -- --coverage
 - **Middleware** - Tests for authentication, authorization, and error handling middleware
 - **Validation schemas** - Tests for Zod validation schemas
 
-Integration tests can be added later without changing the existing unit test structure.
+## 🔗 Integration Tests
+
+The project includes full integration tests covering the complete HTTP request lifecycle.
+
+### Covered Scenarios
+- Authentication flow (register, login, me)
+- Role-based access control (RBAC)
+- Protected routes behavior
+- Positive and negative cases for each endpoint
+- Validation errors and authorization failures
+
+### Integration Test Features
+- Requests executed via Supertest
+- Express application tested as a whole
+- Prisma client fully mocked
+- JWT tokens generated dynamically during tests
+- Real middleware execution (auth, RBAC, validation)
+
+### Tested Routes
+- `/auth/*`
+- `/grades/*`
+- `/subjects/*`
+
+Integration tests validate:
+- HTTP status codes
+- Authorization rules
+- Correct middleware chaining
+- Error handling behavior
+
